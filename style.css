@@ -1,0 +1,213 @@
+/* NFL Pass Simulator — AP Physics 1 projectile motion UI */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(160deg, #0f1a2e 0%, #1a2f4a 45%, #0d1520 100%);
+  color: #e8eef5;
+}
+
+header {
+  text-align: center;
+  padding: 1.5rem 1rem 0.75rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  color: #8fa8c4;
+}
+
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+}
+
+/* Controls panel */
+.controls {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.control-group label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  color: #b8cce0;
+}
+
+.control-group label span {
+  font-weight: 600;
+  color: #fff;
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 6px;
+  accent-color: #3d9e5a;
+  cursor: pointer;
+}
+
+.controls button {
+  padding: 0.65rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+
+#throw-btn {
+  background: #2d7a46;
+  color: #fff;
+}
+
+#throw-btn:hover:not(:disabled) {
+  background: #3d9e5a;
+}
+
+#throw-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#reset-btn.secondary {
+  background: rgba(255, 255, 255, 0.12);
+  color: #e8eef5;
+}
+
+#reset-btn.secondary:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@media (min-width: 600px) {
+  .controls {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  #throw-btn,
+  #reset-btn {
+    grid-column: span 1;
+  }
+
+  .controls {
+    grid-template-columns: 1fr 1fr 1fr auto auto;
+    align-items: end;
+  }
+}
+
+/* Canvas container */
+.simulation {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  margin-bottom: 1.25rem;
+}
+
+#field-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #1a4d2e;
+}
+
+/* Results panel */
+.results {
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.results h2 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0;
+}
+
+@media (min-width: 600px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat {
+  margin: 0;
+}
+
+.stat dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8fa8c4;
+  margin-bottom: 0.25rem;
+}
+
+.stat dd {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+#pass-result.result-complete {
+  color: #5ee88a;
+}
+
+#pass-result.result-incomplete {
+  color: #f07070;
+}
+
+#pass-result.result-overthrown {
+  color: #f0c050;
+}
+
+#pass-result.result-pending {
+  color: #8fa8c4;
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.formula-note {
+  margin: 1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.85rem;
+  color: #8fa8c4;
+  text-align: center;
+}
+
+.formula-note code {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  color: #c8daf0;
+}

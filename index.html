@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NFL Pass Simulator — AP Physics 1 Projectile Motion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>NFL Pass Simulator</h1>
+    <p class="subtitle">AP Physics 1 — Projectile Motion</p>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Throw parameters">
+      <div class="control-group">
+        <label for="angle">Throw angle <span id="angle-value">45</span>°</label>
+        <input type="range" id="angle" min="5" max="85" value="45" step="1">
+      </div>
+      <div class="control-group">
+        <label for="velocity">Initial velocity <span id="velocity-value">25</span> m/s</label>
+        <input type="range" id="velocity" min="5" max="45" value="25" step="0.5">
+      </div>
+      <div class="control-group">
+        <label for="distance">Receiver distance <span id="distance-value">40</span> m</label>
+        <input type="range" id="distance" min="5" max="80" value="40" step="1">
+      </div>
+      <button type="button" id="throw-btn">Throw Pass</button>
+      <button type="button" id="reset-btn" class="secondary">Reset</button>
+    </section>
+
+    <section class="simulation" aria-label="Field simulation">
+      <canvas id="field-canvas" width="900" height="420" aria-label="Football field trajectory animation"></canvas>
+    </section>
+
+    <section class="results" aria-label="Physics results">
+      <h2>Physics Results</h2>
+      <dl class="stats-grid">
+        <div class="stat">
+          <dt>Maximum height</dt>
+          <dd id="max-height">—</dd>
+        </div>
+        <div class="stat">
+          <dt>Airtime</dt>
+          <dd id="airtime">—</dd>
+        </div>
+        <div class="stat">
+          <dt>Horizontal range</dt>
+          <dd id="range">—</dd>
+        </div>
+        <div class="stat">
+          <dt>Pass result</dt>
+          <dd id="pass-result" class="result-pending">Adjust sliders and throw</dd>
+        </div>
+      </dl>
+      <p class="formula-note">
+        <code>v<sub>x</sub> = v cos θ</code> &nbsp;·&nbsp;
+        <code>v<sub>y</sub> = v sin θ</code> &nbsp;·&nbsp;
+        <code>g = 9.81 m/s²</code>
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
